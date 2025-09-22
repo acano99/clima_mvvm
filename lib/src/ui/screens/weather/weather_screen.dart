@@ -1,14 +1,20 @@
 import 'package:clima_mvvm/src/ui/enums/status.dart';
-import 'package:clima_mvvm/src/ui/screens/weather/weather_viewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/experimental/scope.dart';
 
-class WeatherScreen extends StatelessWidget {
+import 'provider/weather_provider.dart';
+
+
+@Dependencies([WeatherNotifier])
+class WeatherScreen extends ConsumerWidget {
   const WeatherScreen({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final uiState = context.watch<WeatherViewmodel>().uiState;
+  Widget build(BuildContext context, WidgetRef ref) {
+    // final uiState = context.watch<WeatherViewmodel>().uiState;
+    final uiState = ref.watch(weatherProvider);
+
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(

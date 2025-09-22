@@ -5,11 +5,14 @@
 // gestures. You can also use WidgetTester to find child widgets in the widget
 // tree, read text, and verify that the values of widget properties are correct.
 
+import 'package:clima_mvvm/src/ui/screens/weather/provider/weather_provider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:clima_mvvm/main.dart';
+import 'package:riverpod_annotation/experimental/scope.dart';
 
+@Dependencies([WeatherNotifier])
 void main() {
   testWidgets('Counter increments smoke test', (WidgetTester tester) async {
     // Build our app and trigger a frame.

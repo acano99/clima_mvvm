@@ -1,26 +1,19 @@
-import 'package:clima_mvvm/src/config/di/service_locator.dart';
-import 'package:clima_mvvm/src/data/interfaces/weather_repository_interface.dart';
+// import 'package:clima_mvvm/src/config/di/service_locator.dart';
 import 'package:clima_mvvm/src/ui/screens/weather/weather_screen.dart';
-import 'package:clima_mvvm/src/ui/screens/weather/weather_viewmodel.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:riverpod_annotation/experimental/scope.dart';
 
+import 'src/ui/screens/weather/provider/weather_provider.dart';
+
+@Dependencies([WeatherNotifier])
 void main() async {
-  await setupLocator();
-
   runApp(
-    MultiProvider(
-      providers: [
-        ChangeNotifierProvider(
-          create: (context) =>
-              WeatherViewmodel(repository: getIt<WeatherRepositoryInterface>()),
-        ),
-      ],
-      child: const MyApp(),
-    ),
+    ProviderScope(child: const MyApp()),
   );
 }
 
+@Dependencies([WeatherNotifier])
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 

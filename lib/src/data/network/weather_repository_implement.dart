@@ -17,6 +17,7 @@ class WeatherRepositoryImplement extends WeatherRepositoryInterface {
         "current_weather": true,
       },
     );
-    return Weather.fromJson(response.data);
+    final data = response.data;
+    return Weather.fromJson(data);
   }
 }
